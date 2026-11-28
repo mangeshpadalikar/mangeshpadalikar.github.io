@@ -1,0 +1,10 @@
+---
+title: "Contact"
+---
+
+- [GitHub](https://github.com/mangeshpadalikar)
+
+<!-- Add more lines like these, e.g. your e-mail or LinkedIn:
+- [E-mail](mailto:your.name@example.com)
+- [LinkedIn](https://www.linkedin.com/in/your-profile)
+-->

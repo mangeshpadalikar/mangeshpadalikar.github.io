@@ -1,0 +1,20 @@
+---
+title: "About me"
+---
+
+I am pursuing an **M.Sc. in Educational Research and Psychology** from the University of Tübingen. I am interested in
+educational psychology and empirical research. I particularly draw quantitative methods, longitudinal data analysis, and the
+application of machine learning and AI in educational research.
+
+## Research interests
+
+- Educational psychology
+- Longitudinal data analysis
+- Machine learning
+- AI in educational research
+
+## Teaching
+
+I also build small tools for language learners, such as
+[Wortleiter](wortleiter/index.qmd), a daily German word-ladder game for
+vocabulary revision.

@@ -4,7 +4,6 @@ subtitle: "Löse die Hinweise, dann bring die Wörter in die richtige Reihenfolg
 format:
   html:
     toc: false
-    theme: cosmo
 ---
 
 ```{=html}

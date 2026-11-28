@@ -1,0 +1,33 @@
+project:
+  type: website
+  output-dir: docs
+  render:
+    - index.qmd
+    - about.qmd
+    - contact.qmd
+    - wortleiter/index.qmd
+
+website:
+  title: "Mangesh Padalikar"
+  navbar:
+    background: primary
+    left:
+      - href: index.qmd
+        text: Home
+      - href: about.qmd
+        text: About
+      - href: wortleiter/index.qmd
+        text: Wortleiter
+      - href: contact.qmd
+        text: Contact
+    tools:
+      - icon: github
+        href: https://github.com/mangeshpadalikar
+  page-footer:
+    center: "© 2026 Mangesh Padalikar"
+
+format:
+  html:
+    theme: flatly
+    css: styles.css
+    toc: false

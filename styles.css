@@ -1,0 +1,45 @@
+/* Mangesh Padalikar – site styles (works on top of the "flatly" theme) */
+:root { --accent: #18bc9c; --navy: #2c3e50; }
+
+body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+.navbar-brand { font-weight: 700; letter-spacing: .02em; }
+
+/* ---------- Home page ---------- */
+.home { max-width: 1000px; margin: 0 auto; }
+
+.hero {
+  background: linear-gradient(135deg, var(--navy) 0%, #1a8f7a 100%);
+  color: #fff;
+  text-align: center;
+  padding: 4.5rem 1.5rem;
+  border-radius: 18px;
+  margin: 1.5rem 0 2.5rem;
+}
+.hero .eyebrow { text-transform: uppercase; letter-spacing: .15em; font-size: .85rem; opacity: .85; margin-bottom: .5rem; }
+.hero h1 { font-size: clamp(2.2rem, 6vw, 3.6rem); font-weight: 800; margin: 0 0 .75rem; color: #fff; }
+.hero .tagline { max-width: 620px; margin: 0 auto 1.8rem; font-size: 1.15rem; opacity: .95; }
+.hero img.portrait { width: 140px; height: 140px; object-fit: cover; border-radius: 50%; border: 4px solid rgba(255,255,255,.8); margin-bottom: 1.2rem; }
+
+.btn-row { display: flex; gap: .8rem; justify-content: center; flex-wrap: wrap; }
+.btn-hero { display: inline-block; padding: .65rem 1.4rem; border-radius: 999px; font-weight: 600; text-decoration: none; border: 2px solid #fff; color: #fff; }
+.btn-hero.solid { background: #fff; color: var(--navy); }
+.btn-hero:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(0,0,0,.25); text-decoration: none; color: inherit; }
+.btn-hero.solid:hover { color: var(--navy); }
+
+.section-title { font-weight: 700; margin: 2.2rem 0 1rem; }
+
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1rem; }
+.tile { border: 1px solid #e3e8ee; border-radius: 14px; padding: 1.2rem 1.2rem 1rem; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.05); }
+.tile .icon { font-size: 1.6rem; }
+.tile h3 { font-size: 1.05rem; margin: .4rem 0 .2rem; border: none; }
+.tile p { margin: 0; color: #555; font-size: .92rem; }
+
+.feature { display: flex; align-items: center; gap: 1.2rem; flex-wrap: wrap; border-radius: 16px; padding: 1.6rem; margin: 1rem 0 2rem;
+  background: #f1fbf8; border: 2px solid var(--accent); }
+.feature .big { font-size: 2.6rem; }
+.feature h3 { margin: 0 0 .25rem; border: none; }
+.feature p { margin: 0; }
+.feature a.go { margin-left: auto; background: var(--accent); color: #fff; padding: .6rem 1.2rem; border-radius: 999px; font-weight: 600; text-decoration: none; }
+.feature a.go:hover { filter: brightness(.92); color: #fff; }
+
+.nav-footer { color: #777; }

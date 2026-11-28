@@ -1,0 +1,44 @@
+---
+pagetitle: "Mangesh Padalikar"
+page-layout: full
+---
+
+```{=html}
+<div class="home">
+
+  <section class="hero">
+    <!-- Optional profile photo: save it as images/portrait.jpg and remove the comment marks:
+    <img class="portrait" src="images/portrait.jpg" alt="Portrait of Mangesh Padalikar">
+    -->
+    <p class="eyebrow">M.Sc. Educational Research and Psychology</p>
+    <h1>Mangesh Padalikar</h1>
+    <p class="tagline">
+      Educational research, quantitative methods and the use of machine learning
+      and AI to understand how people learn.
+    </p>
+    <div class="btn-row">
+      <a class="btn-hero solid" href="wortleiter/">Play Wortleiter 🪜</a>
+      <a class="btn-hero" href="about.html">About me</a>
+    </div>
+  </section>
+
+  <h2 class="section-title">Research interests</h2>
+  <div class="tiles">
+    <div class="tile"><div class="icon">🧠</div><h3>Educational psychology</h3><p>How learners think, learn and develop.</p></div>
+    <div class="tile"><div class="icon">📈</div><h3>Longitudinal data analysis</h3><p>Following learning and development over time.</p></div>
+    <div class="tile"><div class="icon">🤖</div><h3>Machine learning</h3><p>Data-driven methods for educational questions.</p></div>
+    <div class="tile"><div class="icon">✨</div><h3>AI in educational research</h3><p>New tools for research and teaching.</p></div>
+  </div>
+
+  <h2 class="section-title">Teaching tools</h2>
+  <div class="feature">
+    <div class="big">🪜</div>
+    <div>
+      <h3>Wortleiter – the daily German word ladder</h3>
+      <p>A new puzzle every day to revise vocabulary, from A1 to C2.</p>
+    </div>
+    <a class="go" href="wortleiter/">Play now →</a>
+  </div>
+
+</div>
+```
