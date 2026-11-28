@@ -130,19 +130,225 @@ const LEVELS = [
    Gibt es für heute keinen Eintrag, wird automatisch ein Rätsel aus
    LEVELS gewählt, damit der Tab nie leer ist. */
 const DAILY = [
-  { date: "2026-11-29", level: "A", hint: "first", words: [   // Beispiel – ersetzen!
-    ["HUND", "Er bellt und ist der beste Freund des Menschen."],
-    ["MUND", "Damit isst und spricht man."],
-    ["RUND", "Ein Ball ist ... (Adjektiv)."],
-    ["RAND", "Die Kante, z. B. von einem Blatt Papier."],
-    ["SAND", "Gelb und körnig – am Strand liegt man darauf."]
+  { date: "2026-11-29", level: "A", words: [
+    ["LAUF", "Ein 100-Meter-...: Man rennt um die Wette."],
+    ["KAUF", "Der ... eines neuen Handys kostet viel Geld."],
+    ["KAUM", "Fast nicht: Ich habe ... Zeit."],
+    ["RAUM", "Ein Zimmer oder ein Platz in einem Gebäude: der Besprechungs..."],
+    ["RAUB", "Ein Verbrechen: Man nimmt jemandem mit Gewalt etwas weg, z. B. Bank..."]
   ]},
-  { date: "2026-11-30", level: "B", hint: "length", words: [  // Beispiel – ersetzen!
-    ["KRAFT", "Nach dem Marathon hatte ich keine ... mehr."],
-    ["KRAUT", "Eine Pflanze im Garten, die man nicht wollte, heißt Un..."],
-    ["BRAUT", "Die Frau am Tag ihrer Hochzeit ist die ..."],
-    ["TRAUT", "Ich traue ihm, aber sie ... ihm nicht. (trauen, 3. Person)"],
-    ["TRAUM", "Nachts im Schlaf sieht man manchmal einen schönen ..."]
+  { date: "2026-11-30", level: "B", words: [
+    ["LEEREN", "Einen vollen Mülleimer ausschütten: Man muss ihn ... (Verb)"],
+    ["LEHREN", "Als Lehrer anderen etwas beibringen: Sie möchte Deutsch ... (Verb)"],
+    ["LEHNEN", "Sich gegen eine Wand stützen: Sie ... sich an die Wand. (Verb)"],
+    ["LOHNEN", "Einen Vorteil bringen: Die Mühe wird sich ... (Verb)"],
+    ["BOHNEN", "Grüne ... und weiße ... sind ein Gemüse (Plural)."],
+    ["BOHREN", "Mit einer Maschine ein Loch in die Wand machen: Man muss ... (Verb)."]
+  ]},
+  { date: "2026-12-01", level: "C", words: [
+    ["ZAHL", "Die 7 ist eine ..."],
+    ["WAHL", "Man geht zur ... und gibt seine Stimme ab."],
+    ["WAHN", "Ein krankhafter Irrglaube, eine Einbildung, die nicht der Wirklichkeit entspricht."],
+    ["BAHN", "Sie fährt auf Schienen: Ich fahre mit der ... zur Arbeit."],
+    ["BANN", "Ein magischer Zwang: Als hätte ein Zauberer einen ... auf jemanden gelegt."],
+    ["MANN", "Ein erwachsener männlicher Mensch."]
+  ]},
+  { date: "2026-12-02", level: "A", words: [
+    ["BIER", "Ein Getränk aus Hopfen und Malz, in Deutschland sehr beliebt."],
+    ["TIER", "Hund, Katze und Pferd sind alle ein ..."],
+    ["TIEF", "Das Gegenteil von flach: Der See ist sehr ..."],
+    ["LIEF", "Er ... sehr schnell nach Hause. (laufen, Präteritum)"],
+    ["LIED", "Man singt es; es hat Text und Melodie."]
+  ]},
+  { date: "2026-12-03", level: "B", words: [
+    ["HEILEN", "Eine Wunde wird wieder gesund: Sie beginnt zu ... (Verb)"],
+    ["HEIZEN", "Im Winter die Wohnung warm machen: Man muss ... (Verb)"],
+    ["REIZEN", "Jemanden so ärgern, dass er wütend wird (Synonym: provozieren)."],
+    ["REISEN", "In den Urlaub fahren: Wir ... im Sommer nach Italien. (Verb)"],
+    ["WEISEN", "Mit dem Finger die Richtung zeigen: Er ... den Touristen den Weg. (Verb)"]
+  ]},
+  { date: "2026-12-04", level: "C", words: [
+    ["SEIT", "Ich lerne Deutsch ... einem Jahr."],
+    ["SEIN", "Ich bin, du bist, er ist – der Infinitiv dazu heißt ..."],
+    ["BEIN", "Man hat zwei davon und geht damit."],
+    ["BEIL", "Ein kleines Werkzeug (wie eine Axt), mit dem man Holz hackt."],
+    ["KEIL", "Ein V-förmiges Stück Holz oder Metall, das man in einen Spalt treibt."]
+  ]},
+  { date: "2026-12-05", level: "A", words: [
+    ["WEIL", "Ich bleibe zu Hause, ... ich krank bin."],
+    ["SEIL", "Ein dickes Band aus Fäden, z. B. zum Klettern oder Springen."],
+    ["SEIT", "Ich lerne Deutsch ... einem Jahr."],
+    ["ZEIT", "Stunde, Tag, Jahr – das alles misst man in ..."],
+    ["ZELT", "Beim Camping schläft man darin; es besteht aus Stoff."],
+    ["WELT", "Die Erde mit allen Ländern: eine Reise um die ..."]
+  ]},
+  { date: "2026-12-06", level: "B", words: [
+    ["LISTE", "Man schreibt Dinge untereinander auf: die Einkaufs..."],
+    ["KISTE", "Ein Behälter aus Holz, in dem man Dinge aufbewahrt oder transportiert."],
+    ["KASTE", "Eine streng abgeschlossene Gesellschaftsgruppe, z. B. in Indien."],
+    ["TASTE", "Man drückt sie auf der Tastatur oder am Handy."],
+    ["TASSE", "Ein Trinkgefäß mit Henkel für Kaffee oder Tee."]
+  ]},
+  { date: "2026-12-07", level: "C", words: [
+    ["REIM", "Haus und Maus – das ist ein ..."],
+    ["BEIM", "„Ich bin ... Arzt.“ (= bei dem Arzt)"],
+    ["BEIL", "Ein kleines Werkzeug (wie eine Axt), mit dem man Holz hackt."],
+    ["KEIL", "Ein V-förmiges Stück Holz oder Metall, das man in einen Spalt treibt."],
+    ["KEIN", "Nicht ein: Ich habe ... Geld."],
+    ["WEIN", "Ein alkoholisches Getränk aus Trauben, rot oder weiß."]
+  ]},
+  { date: "2026-12-08", level: "A", words: [
+    ["NACH", "... dem Essen putze ich mir die Zähne."],
+    ["NOCH", "Das Essen ist ... warm, es ist nicht kalt geworden."],
+    ["DOCH", "Du hast keinen Hunger? – ..., ich habe Hunger!"],
+    ["DICH", "„Ich liebe ...“ (du, Akkusativ)"],
+    ["DICK", "Das Gegenteil von dünn."]
+  ]},
+  { date: "2026-12-09", level: "B", words: [
+    ["WORT", "Ein Satz besteht aus mehreren ..., z. B. ist „Haus“ ein ..."],
+    ["DORT", "Nicht hier, sondern ... drüben."],
+    ["DORN", "Eine spitze Stelle am Stiel einer Rose."],
+    ["KORN", "Getreide: Aus Weizen und Roggen wird Mehl und Brot."],
+    ["KERN", "Der harte Teil in der Mitte einer Kirsche; auch: der wichtigste Punkt einer Sache."]
+  ]},
+  { date: "2026-12-10", level: "C", words: [
+    ["TAGEN", "Eine Sitzung abhalten: Der Ausschuss ... morgen. (Verb)"],
+    ["RAGEN", "Hoch aufsteigen: Der Turm ... über die Stadt hinaus. (Verb)"],
+    ["REGEN", "Tropfen fallen aus den Wolken: Nimm einen Schirm mit, es gibt ..."],
+    ["LEGEN", "Etwas flach hinlegen: Ich ... das Buch auf den Tisch. (Verb)"],
+    ["LEBEN", "Existieren, am Leben sein: Oma möchte noch lange ... (Verb)"],
+    ["LABEN", "Jemanden erfrischen und stärken, z. B. mit einem kühlen Getränk (gehoben)."]
+  ]},
+  { date: "2026-12-11", level: "A", words: [
+    ["MAUS", "Ein kleines Tier, das Käse mag; auch ein Gerät am Computer."],
+    ["HAUS", "Dort wohnt man; es hat Wände, ein Dach und Fenster."],
+    ["HAUT", "Sie bedeckt den ganzen Körper."],
+    ["LAUT", "Das Gegenteil von leise."],
+    ["LAUF", "Ein 100-Meter-...: Man rennt um die Wette."],
+    ["KAUF", "Der ... eines neuen Handys kostet viel Geld."]
+  ]},
+  { date: "2026-12-12", level: "B", words: [
+    ["LEID", "Seelischer Schmerz, Trauer; Redewendung: Geteiltes ... ist halbes ..."],
+    ["LEIM", "Klebstoff, mit dem man Holz verbindet."],
+    ["BEIM", "„Ich bin ... Arzt.“ (= bei dem Arzt)"],
+    ["BEIN", "Man hat zwei davon und geht damit."],
+    ["FEIN", "Sehr dünn und zart; auch: ausgezeichnet, z. B. ein ... Essen."]
+  ]},
+  { date: "2026-12-13", level: "C", words: [
+    ["KOPF", "Hier sitzen Augen, Nase und Mund; darauf trägt man eine Mütze."],
+    ["TOPF", "Darin kocht man Suppe auf dem Herd."],
+    ["TORF", "Dunkles, brennbares Material aus Mooren, das man früher zum Heizen nutzte."],
+    ["DORF", "Ein sehr kleiner Ort auf dem Land, kleiner als eine Stadt."],
+    ["DORN", "Eine spitze Stelle am Stiel einer Rose."],
+    ["ZORN", "Eine sehr starke Wut: Er schrie voller ..."]
+  ]},
+  { date: "2026-12-14", level: "A", words: [
+    ["BADEN", "Im Sommer gehen wir gern im See ... (Verb)."],
+    ["LADEN", "Ein kleines Geschäft: Ich kaufe Brot im ..."],
+    ["LAGEN", "Gestern ... wir den ganzen Tag am Strand. (liegen, Präteritum)"],
+    ["SAGEN", "Sprechen: Kannst du mir bitte die Uhrzeit ...?"],
+    ["SAHEN", "Gestern ... wir einen Film. (sehen, Präteritum)"]
+  ]},
+  { date: "2026-12-15", level: "B", words: [
+    ["NEUN", "Die Zahl nach acht."],
+    ["NEIN", "Das Gegenteil von ja."],
+    ["NEID", "Das Gefühl, wenn man jemandem etwas nicht gönnt, das er hat."],
+    ["LEID", "Seelischer Schmerz, Trauer; Redewendung: Geteiltes ... ist halbes ..."],
+    ["LEIM", "Klebstoff, mit dem man Holz verbindet."]
+  ]},
+  { date: "2026-12-16", level: "C", words: [
+    ["ZAHM", "Nicht wild: Ein Tier, das keine Angst vor Menschen hat und Futter aus der Hand nimmt."],
+    ["ZAHN", "Man putzt ihn mit der Zahnbürste; er sitzt im Mund."],
+    ["BAHN", "Sie fährt auf Schienen: Ich fahre mit der ... zur Arbeit."],
+    ["BANN", "Ein magischer Zwang: Als hätte ein Zauberer einen ... auf jemanden gelegt."],
+    ["BANK", "Dort kann man Geld holen; im Park sitzt man auch darauf."]
+  ]},
+  { date: "2026-12-17", level: "A", words: [
+    ["KOCH", "Er arbeitet im Restaurant und bereitet das Essen zu."],
+    ["NOCH", "Das Essen ist ... warm, es ist nicht kalt geworden."],
+    ["NACH", "... dem Essen putze ich mir die Zähne."],
+    ["BACH", "Ein kleiner Fluss, durch den man oft durchwaten kann."],
+    ["BUCH", "Man liest darin; es hat viele Seiten."]
+  ]},
+  { date: "2026-12-18", level: "B", words: [
+    ["FORT", "Nicht mehr da, weg: Er ist schon ... (Adverb)"],
+    ["FORM", "Die äußere Gestalt: Ein Ball hat eine runde ..."],
+    ["NORM", "Ein allgemein gültiger Standard, z. B. die DIN-..."],
+    ["NORD", "Eine Himmelsrichtung, oben auf der Karte: Süd, Ost, West und ..."],
+    ["MORD", "Ein schweres Verbrechen: jemanden absichtlich töten."]
+  ]},
+  { date: "2026-12-19", level: "C", words: [
+    ["LABEN", "Jemanden erfrischen und stärken, z. B. mit einem kühlen Getränk (gehoben)."],
+    ["LADEN", "Ein kleines Geschäft: Ich kaufe Brot im ..."],
+    ["BADEN", "Im Sommer gehen wir gern im See ... (Verb)."],
+    ["BAUEN", "Ein Haus ... – dafür braucht man Steine und Handwerker."],
+    ["BAUER", "Er arbeitet auf dem Feld und hält Kühe und Schweine."],
+    ["LAUER", "Auf der ... liegen: heimlich warten und beobachten."]
+  ]},
+  { date: "2026-12-20", level: "A", words: [
+    ["NEIN", "Das Gegenteil von ja."],
+    ["SEIN", "Ich bin, du bist, er ist – der Infinitiv dazu heißt ..."],
+    ["SEIL", "Ein dickes Band aus Fäden, z. B. zum Klettern oder Springen."],
+    ["WEIL", "Ich bleibe zu Hause, ... ich krank bin."],
+    ["WEIT", "Nicht nah: Die Schule ist nicht ... von hier."],
+    ["WEST", "Himmelsrichtung, in der die Sonne untergeht."]
+  ]},
+  { date: "2026-12-21", level: "B", words: [
+    ["FAHREN", "Mit Auto, Bus oder Fahrrad unterwegs sein: Wir ... nach Berlin. (Verb)"],
+    ["FÜHREN", "Eine Gruppe leiten: Der Reiseleiter ... uns durch die Altstadt. (Verb)"],
+    ["FÜHLEN", "Mit dem Körper oder dem Herzen spüren: Ich möchte wissen, was du ... (Verb)"],
+    ["FÜLLEN", "Ein Glas voll machen: Ich möchte das Glas mit Wasser ... (Verb)"],
+    ["FALLEN", "Nach unten stürzen: Im Herbst ... die Blätter von den Bäumen."]
+  ]},
+  { date: "2026-12-22", level: "C", words: [
+    ["FINDEN", "Etwas Verlorenes wieder entdecken: Ich kann meinen Schlüssel nicht ... (Verb)"],
+    ["WINDEN", "Sich schlängeln: Der Bach ... sich durch das Tal. (Verb)"],
+    ["WENDEN", "Das Auto in die andere Richtung drehen: Bitte ... Sie! (Verb)"],
+    ["SENDEN", "Etwas schicken oder im Radio übertragen: Der Sender ... das Programm. (Verb)"],
+    ["SENKEN", "Niedriger machen: Die Regierung will die Steuern ... (Verb)"],
+    ["DENKEN", "Mit dem Gehirn arbeiten: Erst ..., dann antworten. (Verb)"]
+  ]},
+  { date: "2026-12-23", level: "A", words: [
+    ["KEIN", "Nicht ein: Ich habe ... Geld."],
+    ["WEIN", "Ein alkoholisches Getränk aus Trauben, rot oder weiß."],
+    ["WEIT", "Nicht nah: Die Schule ist nicht ... von hier."],
+    ["ZEIT", "Stunde, Tag, Jahr – das alles misst man in ..."],
+    ["ZELT", "Beim Camping schläft man darin; es besteht aus Stoff."]
+  ]},
+  { date: "2026-12-24", level: "B", words: [
+    ["WOLKE", "Weiß oder grau am Himmel; aus ihr kann Regen fallen."],
+    ["WOLLE", "Das weiche Material vom Schaf, mit dem man Pullover strickt."],
+    ["WELLE", "Auf dem Meer rollt sie zum Strand und bricht dort."],
+    ["ZELLE", "Ein winziger Baustein von Lebewesen; auch: ein kleiner Raum im Gefängnis."],
+    ["ZEILE", "Eine waagerechte Reihe von Wörtern in einem Text: Lies die erste ..."]
+  ]},
+  { date: "2026-12-25", level: "C", words: [
+    ["ZAHM", "Nicht wild: Ein Tier, das keine Angst vor Menschen hat und Futter aus der Hand nimmt."],
+    ["ZAHN", "Man putzt ihn mit der Zahnbürste; er sitzt im Mund."],
+    ["KAHN", "Ein kleines Boot ohne Motor, das man rudert oder staakt."],
+    ["KANN", "Sie ... sehr gut Klavier spielen. (können)"],
+    ["MANN", "Ein erwachsener männlicher Mensch."]
+  ]},
+  { date: "2026-12-26", level: "A", words: [
+    ["KALT", "Im Winter ist das Wetter oft ..."],
+    ["HALT", "Ein Polizist ruft: „...! Stehen bleiben!“"],
+    ["HAUT", "Sie bedeckt den ganzen Körper."],
+    ["LAUT", "Das Gegenteil von leise."],
+    ["LAUB", "Die Blätter der Bäume: Im Herbst fällt das ... zu Boden."]
+  ]},
+  { date: "2026-12-27", level: "B", words: [
+    ["HELD", "Eine mutige Person, die anderen hilft."],
+    ["HELL", "Das Gegenteil von dunkel: Im Sommer ist es lange ..."],
+    ["HEIL", "Ganz, unverletzt: Nach dem Unfall kam er ... nach Hause."],
+    ["TEIL", "Ein Stück von einem Ganzen: Ich möchte nur einen ... vom Kuchen."],
+    ["TEIG", "Eine weiche Masse aus Mehl und Wasser für Brot oder Kuchen."]
+  ]},
+  { date: "2026-12-28", level: "C", words: [
+    ["JAHR", "Es hat zwölf Monate."],
+    ["WAHR", "Richtig, nicht gelogen: Ist die Geschichte ...?"],
+    ["WAHN", "Ein krankhafter Irrglaube, eine Einbildung, die nicht der Wirklichkeit entspricht."],
+    ["KAHN", "Ein kleines Boot ohne Motor, das man rudert oder staakt."],
+    ["KANN", "Sie ... sehr gut Klavier spielen. (können)"]
   ]}
 ];
 
