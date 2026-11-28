@@ -6,11 +6,16 @@ page-layout: full
 ```{=html}
 <div class="home">
 
+  <div class="construction">
+    🚧 <strong>Under construction!</strong> This website is still being built.
+    The hamsters that power the server are on a coffee break ☕🐹.
+    Hang in there, it will get prettier. Promise!
+  </div>
+
   <section class="hero">
     <!-- Optional profile photo: save it as images/portrait.jpg and remove the comment marks:
     <img class="portrait" src="images/portrait.jpg" alt="Portrait of Mangesh Padalikar">
     -->
-    <p class="eyebrow">M.Sc. Educational Research and Psychology</p>
     <h1>Mangesh Padalikar</h1>
     <p class="tagline">
       Educational research, quantitative methods and the use of machine learning

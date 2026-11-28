@@ -2,9 +2,9 @@
 title: "About me"
 ---
 
-I am pursuing an **M.Sc. in Educational Research and Psychology** from the University of Tübingen. I am interested in
-educational psychology and empirical research. I particularly draw quantitative methods, longitudinal data analysis, and the
-application of machine learning and AI in educational research.
+I am interested in educational research, quantitative methods, longitudinal
+data analysis, and the application of machine learning and AI in educational
+research.
 
 ## Research interests
 

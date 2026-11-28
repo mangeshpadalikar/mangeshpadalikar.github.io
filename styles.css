@@ -5,6 +5,16 @@ body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
 .navbar-brand { font-weight: 700; letter-spacing: .02em; }
 
 /* ---------- Home page ---------- */
+.construction {
+  margin: 1.2rem 0 0;
+  padding: .9rem 1.2rem;
+  border-radius: 12px;
+  background: repeating-linear-gradient(-45deg, #fff3c4, #fff3c4 14px, #ffe9a0 14px, #ffe9a0 28px);
+  border: 2px dashed #e0a800;
+  color: #5c4500;
+  text-align: center;
+  font-size: .98rem;
+}
 .home { max-width: 1000px; margin: 0 auto; }
 
 .hero {
