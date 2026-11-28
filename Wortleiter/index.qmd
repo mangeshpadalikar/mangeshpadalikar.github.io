@@ -1,0 +1,336 @@
+---
+title: "Wortleiter 🪜"
+subtitle: "Löse die Hinweise, dann bring die Wörter in die richtige Reihenfolge."
+format:
+  html:
+    toc: false
+    theme: cosmo
+---
+
+```{=html}
+<style>
+  #wl { max-width: 580px; margin: 0 auto; }
+  #wl .tabs { display:flex; gap:.5rem; margin-bottom:1rem; }
+  #wl .tab { flex:1; padding:.6rem .4rem; border-radius:10px; border:2px solid #ccc; background:#fff; cursor:pointer; font-weight:700; }
+  #wl .tab[aria-selected="true"] { color:#fff; border-color:transparent; }
+  #wl .tab[data-lvl="A"][aria-selected="true"] { background:#2e9e5b; }
+  #wl .tab[data-lvl="B"][aria-selected="true"] { background:#d98a00; }
+  #wl .tab[data-lvl="C"][aria-selected="true"] { background:#b8322a; }
+  #wl .tab[data-lvl="D"][aria-selected="true"] { background:#2b6cb0; }
+  #wl .tab small { display:block; font-weight:400; font-size:.75rem; }
+  #wl .bar { display:flex; gap:.5rem; align-items:center; margin-bottom:.5rem; flex-wrap:wrap; }
+  #wl select, #wl button.ctl { padding:.35rem .6rem; border-radius:8px; border:1px solid #bbb; background:#fff; cursor:pointer; }
+  #wl .status { margin:.5rem 0 1rem; font-weight:600; min-height:1.5em; }
+  #wl .row { display:flex; align-items:center; gap:.6rem; padding:.55rem .7rem; border:2px solid #d0d7de; border-radius:10px; background:#fff; }
+  #wl .row.solved { background:#e8f7ec; border-color:#4caf50; }
+  #wl .row.fixed { border-color:#6c8ebf; }
+  #wl .row.draggable { cursor:grab; }
+  #wl .row.dragging { opacity:.4; }
+  #wl .clue { flex:1; font-size:.95rem; color:#333; }
+  #wl input { width:8em; text-transform:uppercase; letter-spacing:.25em; font-weight:700; font-size:1.1rem; text-align:center; border:2px solid #bbb; border-radius:8px; padding:.25rem; }
+  #wl input::placeholder { color:#aaa; letter-spacing:.15em; }
+  #wl input:disabled { background:#e8f7ec; border-color:#4caf50; color:#1b5e20; }
+  #wl .word { width:8em; text-align:center; font-weight:800; font-size:1.2rem; letter-spacing:.25em; }
+  #wl .mv { display:flex; flex-direction:column; }
+  #wl .mv button { border:none; background:none; cursor:pointer; font-size:.8rem; padding:0 .3rem; line-height:1.1; }
+  #wl .link { height:22px; display:flex; align-items:center; justify-content:center; font-size:.8rem; color:#999; }
+  #wl .link.ok { color:#2e7d32; font-weight:700; }
+  #wl .link.bad { color:#c62828; }
+  #wl .gap { height:8px; }
+</style>
+
+<div id="wl">
+  <div class="tabs" id="tabs" role="tablist"></div>
+  <div class="bar">
+    <label for="sel">Rätsel:</label>
+    <select id="sel"></select>
+    <button class="ctl" id="reset">Neu starten</button>
+    <button class="ctl" id="next" hidden>Nächstes Rätsel →</button>
+  </div>
+  <div class="status" id="status"></div>
+  <div id="ladder"></div>
+</div>
+
+<script>
+/* ============ 1. DEINE RÄTSEL ============
+   Pro Niveau: Liste von Rätseln. Jedes Rätsel: [Lösungswort, Hinweis] in der
+   RICHTIGEN Reihenfolge der Leiter. Nachbarn unterscheiden sich in genau
+   einem Buchstaben; alle Wörter gleich lang. "ß" vermeiden (wird zu "SS").
+   hint: "first"  = erster Buchstabe + Platzhalter  (leicht)
+         "length" = nur Platzhalter für die Länge   (mittel)
+         "none"   = keine Hilfe                      (schwer)             */
+const LEVELS = [
+  { id: "A", label: "A1–A2", sub: "Einfach", hint: "first", puzzles: [
+    { title: "1 – Land & Ball", words: [
+      ["LAND", "Deutschland ist ein ... in Europa."],
+      ["HAND", "Man hat zwei davon, jede mit fünf Fingern."],
+      ["BAND", "Die Beatles waren eine berühmte ..."],
+      ["BALD", "Nicht jetzt, aber in kurzer Zeit."],
+      ["BALL", "Rund. Man spielt damit Fußball."]
+    ]},
+    { title: "2 – Hund & Sand", words: [
+      ["HUND", "Er bellt und ist der beste Freund des Menschen."],
+      ["MUND", "Damit isst und spricht man."],
+      ["RUND", "Ein Ball ist ... (Adjektiv)."],
+      ["RAND", "Die Kante, z. B. von einem Blatt Papier."],
+      ["SAND", "Gelb und körnig – am Strand liegt man darauf."]
+    ]},
+    { title: "3 – Kind & Mild", words: [
+      ["KIND", "Ein kleiner Mensch: Mein Sohn ist ein ..."],
+      ["WIND", "Er bewegt die Luft. Im Herbst ist er oft stark."],
+      ["WILD", "Ein Tier im Wald ist nicht zahm, es ist ..."],
+      ["BILD", "Ein Foto oder Gemälde an der Wand."],
+      ["MILD", "Nicht kalt, nicht heiß: Das Wetter im Frühling ist oft ..."]
+    ]}
+  ]},
+  { id: "B", label: "B1–B2", sub: "Mittel", hint: "length", puzzles: [
+    { title: "1 – Kraft & Traum", words: [
+      ["KRAFT", "Nach dem Marathon hatte ich keine ... mehr."],
+      ["KRAUT", "Eine Pflanze im Garten, die man nicht wollte, heißt Un..."],
+      ["BRAUT", "Die Frau am Tag ihrer Hochzeit ist die ..."],
+      ["TRAUT", "Ich traue ihm, aber sie ... ihm nicht. (trauen, 3. Person)"],
+      ["TRAUM", "Nachts im Schlaf sieht man manchmal einen schönen ..."]
+    ]},
+    { title: "2 – Verben (Infinitiv)", words: [
+      ["WINKEN", "Zum Abschied hebt man die Hand und beginnt zu ..."],
+      ["SINKEN", "Das Schiff geht langsam unter: Es beginnt zu ..."],
+      ["SINGEN", "Im Chor möchte sie gern ..."],
+      ["RINGEN", "Zwei Sportler kämpfen Körper an Körper: Sie ... miteinander."],
+      ["RINNEN", "Wasser kann durch die Finger ... – es fließt langsam."],
+      ["RENNEN", "Sehr schnell laufen: Ich muss ..., sonst verpasse ich den Bus."]
+    ]}
+  ]},
+  { id: "C", label: "C1–C2", sub: "Schwer", hint: "none", puzzles: [
+    { title: "1 – Hebel & Nagen", words: [
+      ["HEBEL", "Eine Stange, mit der man mit wenig Kraft eine große Last bewegt; auch: Man setzt ihn an, um ein Problem gezielt zu lösen."],
+      ["NEBEL", "Dichter Dunst, der die Sicht stark einschränkt."],
+      ["NABEL", "Die Vertiefung in der Mitte des Bauches, wo einst die Nabelschnur war."],
+      ["NAGEL", "Er wird mit dem Hammer in die Wand geschlagen; auch: Fingerschutz an der Fingerspitze."],
+      ["NAGEN", "Mit den Zähnen kleine Stücke abbeißen wie ein Biber am Holz; übertragen: Zweifel ... an einem."]
+    ]},
+    { title: "2 – Meinen & Reiben", words: [
+      ["MEINEN", "Der Ansicht sein; etwas sagen wollen: Was willst du damit zum Ausdruck bringen? (Verb)"],
+      ["MEIDEN", "Bewusst Abstand halten, jemandem oder etwas aus dem Weg gehen (Synonym: vermeiden)."],
+      ["LEIDEN", "Unter Schmerz oder Kummer stehen; Unangenehmes ertragen müssen."],
+      ["LEITEN", "Eine Gruppe oder Firma führen; auch: Strom durch einen Draht ..."],
+      ["REITEN", "Auf einem Pferd sitzen und sich fortbewegen."],
+      ["REIBEN", "Zwei Flächen aneinander bewegen: Wenn man die Hände ..., werden sie warm."]
+    ]}
+  ]}
+];
+/* ========================================= */
+
+/* ============ 2. TAGESRÄTSEL ============
+   Ein Eintrag pro Tag.
+     date  = JJJJ-MM-TT
+     level = "A" | "B" | "C"  → ab dem Folgetag erscheint das Rätsel auch im
+             Tab dieses Niveaus (automatisch einsortiert)
+     hint  = "first" | "length" | "none" (optional; sonst Standard des Niveaus)
+   Einträge mit zukünftigem Datum bleiben versteckt, bis der Tag da ist.
+   Neue Einträge immer UNTEN anfügen (aufsteigend nach Datum).
+   Gibt es für heute keinen Eintrag, wird automatisch ein Rätsel aus
+   LEVELS gewählt, damit der Tab nie leer ist. */
+const DAILY = [
+  { date: "2026-11-29", level: "A", hint: "first", words: [   // Beispiel – ersetzen!
+    ["HUND", "Er bellt und ist der beste Freund des Menschen."],
+    ["MUND", "Damit isst und spricht man."],
+    ["RUND", "Ein Ball ist ... (Adjektiv)."],
+    ["RAND", "Die Kante, z. B. von einem Blatt Papier."],
+    ["SAND", "Gelb und körnig – am Strand liegt man darauf."]
+  ]},
+  { date: "2026-11-30", level: "B", hint: "length", words: [  // Beispiel – ersetzen!
+    ["KRAFT", "Nach dem Marathon hatte ich keine ... mehr."],
+    ["KRAUT", "Eine Pflanze im Garten, die man nicht wollte, heißt Un..."],
+    ["BRAUT", "Die Frau am Tag ihrer Hochzeit ist die ..."],
+    ["TRAUT", "Ich traue ihm, aber sie ... ihm nicht. (trauen, 3. Person)"],
+    ["TRAUM", "Nachts im Schlaf sieht man manchmal einen schönen ..."]
+  ]}
+];
+
+const todayStr = new Date().toLocaleDateString("sv-SE");   // JJJJ-MM-TT (Gerätezeit)
+const fmtDate = d => d.split("-").reverse().join(".");
+(function () {
+  const list = DAILY.filter(d => d.date <= todayStr)
+                    .sort((a, b) => a.date.localeCompare(b.date));
+  if (!list.some(d => d.date === todayStr)) {
+    const all = LEVELS.flatMap(L => L.puzzles.map(p => ({ words: p.words, hint: L.hint })));
+    const pick = all[Math.floor(Date.parse(todayStr) / 864e5) % all.length];
+    list.push({ date: todayStr, hint: pick.hint, words: pick.words });
+  }
+  // Vergangene Tagesrätsel mit level-Angabe in den Niveau-Tab einsortieren
+  list.forEach(d => {
+    const L = LEVELS.find(x => x.id === d.level);
+    if (L && d.date < todayStr)
+      L.puzzles.push({ title: "Tagesrätsel " + fmtDate(d.date), date: d.date, words: d.words });
+  });
+  LEVELS.unshift({ id: "D", label: "Heute", sub: "Tagesrätsel", hint: "length",
+    puzzles: list.map(d => ({
+      title: (d.date === todayStr ? "Heute – " : "") + fmtDate(d.date),
+      date: d.date, hint: d.hint || (LEVELS.find(x => x.id === d.level) || {}).hint, words: d.words
+    })) });
+})();
+/* ========================================= */
+
+const $ = id => document.getElementById(id);
+const norm = s => s.trim().toUpperCase();
+const diff = (a, b) => a.length !== b.length ? 99 : [...a].filter((c, i) => c !== b[i]).length;
+
+let lvl = 0, pIdx = 0, rows = [], stage = 1, dragIdx = null;
+let done = {};
+try { done = JSON.parse(localStorage.getItem("wortleiter-done") || "{}"); } catch (e) {}
+const saveDone = () => { try { localStorage.setItem("wortleiter-done", JSON.stringify(done)); } catch (e) {} };
+const pkey = (L, k) => L.puzzles[k].date ? `daily-${L.puzzles[k].date}` : `${L.id}-${k}`;
+const key = () => pkey(LEVELS[lvl], pIdx);
+
+function updateStreak() {
+  const y = new Date(Date.now() - 864e5).toLocaleDateString("sv-SE");
+  const st = done._streak || { last: "", count: 0 };
+  st.count = st.last === y ? st.count + 1 : 1;
+  st.last = todayStr;
+  done._streak = st;
+}
+
+function shuffle(a) {
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+/* ---------- Tabs & Auswahl ---------- */
+function buildTabs() {
+  const t = $("tabs"); t.innerHTML = "";
+  LEVELS.forEach((L, i) => {
+    const n = L.puzzles.filter((_, k) => done[pkey(L, k)]).length;
+    const b = document.createElement("button");
+    b.className = "tab"; b.dataset.lvl = L.id; b.role = "tab";
+    b.setAttribute("aria-selected", i === lvl);
+    b.innerHTML = `${L.label}<small>${L.sub} · ${n}/${L.puzzles.length} ✓</small>`;
+    b.onclick = () => { lvl = i; pIdx = 0; buildTabs(); buildSelect(); load(); };
+    t.appendChild(b);
+  });
+}
+function buildSelect() {
+  const s = $("sel"); s.innerHTML = "";
+  LEVELS[lvl].puzzles.forEach((p, i) =>
+    s.add(new Option((done[pkey(LEVELS[lvl], i)] ? "✓ " : "") + p.title, i)));
+  s.value = pIdx;
+}
+
+/* ---------- Spiel laden ---------- */
+function load() {
+  const P = LEVELS[lvl].puzzles[pIdx];
+  const w = P.words.map(([answer, clue]) => ({ answer: norm(answer), clue, solved: false, value: "" }));
+  const first = w[0], last = w[w.length - 1], orig = w.slice(1, -1);
+  let mid = orig.slice();
+  if (mid.length > 1) do { shuffle(mid); } while (mid.every((m, k) => m === orig[k]));
+  rows = [first, ...mid, last];
+  stage = 1;
+  $("next").hidden = true;
+  render();
+}
+
+function placeholder(word) {
+  const h = LEVELS[lvl].puzzles[pIdx].hint || LEVELS[lvl].hint;
+  if (h === "first") return word[0] + " _".repeat(word.length - 1);
+  if (h === "length") return "_ ".repeat(word.length).trim();
+  return "";
+}
+
+function render() {
+  const box = $("ladder"); box.innerHTML = "";
+  rows.forEach((r, i) => {
+    const isEnd = i === 0 || i === rows.length - 1;
+    const el = document.createElement("div");
+    el.className = "row" + (r.solved ? " solved" : "") + (isEnd ? " fixed" : "");
+
+    if (stage === 1) {
+      el.innerHTML = `<span class="clue">${i + 1}. ${r.clue}</span>`;
+      const inp = document.createElement("input");
+      inp.maxLength = r.answer.length;
+      inp.value = r.value;
+      inp.disabled = r.solved;
+      inp.placeholder = placeholder(r.answer);
+      inp.autocomplete = "off";
+      inp.addEventListener("input", () => {
+        r.value = inp.value;
+        if (norm(inp.value) === r.answer) {
+          r.solved = true; r.value = r.answer;
+          if (rows.every(x => x.solved)) stage = 2;
+          render();
+          const next = box.querySelector("input:not(:disabled)");
+          if (next) next.focus();
+        }
+      });
+      el.appendChild(inp);
+    } else {
+      el.innerHTML = `<span class="clue">${r.clue}</span><span class="word">${r.answer}</span>`;
+      if (!isEnd) {
+        el.classList.add("draggable");
+        el.draggable = true;
+        el.addEventListener("dragstart", () => { dragIdx = i; el.classList.add("dragging"); });
+        el.addEventListener("dragend", () => el.classList.remove("dragging"));
+        el.addEventListener("dragover", e => e.preventDefault());
+        el.addEventListener("drop", e => { e.preventDefault(); if (dragIdx !== null) move(dragIdx, i); dragIdx = null; });
+        const mv = document.createElement("div");
+        mv.className = "mv";
+        mv.innerHTML = `<button aria-label="nach oben">▲</button><button aria-label="nach unten">▼</button>`;
+        mv.children[0].onclick = () => move(i, i - 1);
+        mv.children[1].onclick = () => move(i, i + 1);
+        el.appendChild(mv);
+      }
+    }
+    box.appendChild(el);
+
+    if (i < rows.length - 1) {
+      const l = document.createElement("div");
+      if (stage === 2) {
+        const d = diff(r.answer, rows[i + 1].answer);
+        l.className = "link " + (d === 1 ? "ok" : "bad");
+        l.textContent = d === 1 ? "✓ ein Buchstabe Unterschied" : "✗ passt nicht";
+      } else l.className = "gap";
+      box.appendChild(l);
+    }
+  });
+  updateStatus();
+}
+
+function move(from, to) {
+  if (from < 1 || from > rows.length - 2 || to < 1 || to > rows.length - 2 || from === to) return;
+  const [item] = rows.splice(from, 1);
+  rows.splice(to, 0, item);
+  render();
+}
+
+function updateStatus() {
+  const s = $("status");
+  if (stage === 1) {
+    s.textContent = `Schritt 1: Löse die Hinweise (${rows.filter(r => r.solved).length}/${rows.length})`;
+    return;
+  }
+  const ok = rows.every((r, i) => i === 0 || diff(rows[i - 1].answer, r.answer) === 1);
+  if (!ok) {
+    s.textContent = "Schritt 2: Ordne die mittleren Wörter so, dass sich Nachbarn nur in einem Buchstaben unterscheiden.";
+    return;
+  }
+  const st = done._streak;
+  s.textContent = "🎉 Geschafft! Die Wortleiter ist komplett." +
+    (LEVELS[lvl].id === "D" && st ? ` 🔥 Serie: ${st.count} Tag${st.count === 1 ? "" : "e"}` : "");
+  if (!done[key()]) {
+    done[key()] = true;
+    if (LEVELS[lvl].id === "D" && LEVELS[lvl].puzzles[pIdx].date === todayStr) updateStreak();
+    saveDone(); buildTabs(); buildSelect();
+  }
+  const L = LEVELS[lvl];
+  $("next").hidden = pIdx >= L.puzzles.length - 1;
+}
+
+$("sel").onchange = e => { pIdx = +e.target.value; load(); };
+$("reset").onclick = () => load();
+$("next").onclick = () => { pIdx++; buildSelect(); load(); };
+
+pIdx = LEVELS[0].puzzles.length - 1;   // heutiges Rätsel
+buildTabs(); buildSelect(); load();
+</script>
+```
