@@ -125,6 +125,9 @@ const LEVELS = [
      level = "A" | "B" | "C"  → ab dem Folgetag erscheint das Rätsel auch im
              Tab dieses Niveaus (automatisch einsortiert)
      hint  = "first" | "length" | "none" (optional; sonst Standard des Niveaus)
+     title = Zusatz im Namen des Rätsels, z. B. "🎂 Für Laura" (optional)
+     win   = eigene Gewinn-Nachricht (optional)
+     (Ohne level erscheint das Rätsel nur im Tab "Heute" und dessen Archiv.)
    Einträge mit zukünftigem Datum bleiben versteckt, bis der Tag da ist.
    Neue Einträge immer UNTEN anfügen (aufsteigend nach Datum).
    Gibt es für heute keinen Eintrag, wird automatisch ein Rätsel aus
@@ -211,13 +214,12 @@ const DAILY = [
     ["KORN", "Getreide: Aus Weizen und Roggen wird Mehl und Brot."],
     ["KERN", "Der harte Teil in der Mitte einer Kirsche; auch: der wichtigste Punkt einer Sache."]
   ]},
-  { date: "2026-12-10", level: "C", words: [
-    ["TAGEN", "Eine Sitzung abhalten: Der Ausschuss ... morgen. (Verb)"],
-    ["RAGEN", "Hoch aufsteigen: Der Turm ... über die Stadt hinaus. (Verb)"],
-    ["REGEN", "Tropfen fallen aus den Wolken: Nimm einen Schirm mit, es gibt ..."],
-    ["LEGEN", "Etwas flach hinlegen: Ich ... das Buch auf den Tisch. (Verb)"],
-    ["LEBEN", "Existieren, am Leben sein: Oma möchte noch lange ... (Verb)"],
-    ["LABEN", "Jemanden erfrischen und stärken, z. B. mit einem kühlen Getränk (gehoben)."]
+  { date: "2026-12-10", title: "🎂 Für Laura", win: "🎂 Alles Gute zum Geburtstag, Laura!", words: [
+    ["CHILI", "A hot pepper. Laura can't handle anything this spicy! 🌶️"],
+    ["CHILD", "On her birthday, Laura is still one of these at heart."],
+    ["CHILL", "The word Laura says all the time: \"Just ..., it's fine!\""],
+    ["SHILL", "Someone who pretends to be a happy customer to trick others (German: Lockvogel)."],
+    ["STILL", "Birthday-girl energy: she is ... going strong! (German: immer noch)"]
   ]},
   { date: "2026-12-11", level: "A", words: [
     ["MAUS", "Ein kleines Tier, das Käse mag; auch ein Gerät am Computer."],
@@ -349,6 +351,14 @@ const DAILY = [
     ["WAHN", "Ein krankhafter Irrglaube, eine Einbildung, die nicht der Wirklichkeit entspricht."],
     ["KAHN", "Ein kleines Boot ohne Motor, das man rudert oder staakt."],
     ["KANN", "Sie ... sehr gut Klavier spielen. (können)"]
+  ]},
+  { date: "2026-12-29", level: "C", words: [
+    ["TAGEN", "Eine Sitzung abhalten: Der Ausschuss ... morgen. (Verb)"],
+    ["RAGEN", "Hoch aufsteigen: Der Turm ... über die Stadt hinaus. (Verb)"],
+    ["REGEN", "Tropfen fallen aus den Wolken: Nimm einen Schirm mit, es gibt ..."],
+    ["LEGEN", "Etwas flach hinlegen: Ich ... das Buch auf den Tisch. (Verb)"],
+    ["LEBEN", "Existieren, am Leben sein: Oma möchte noch lange ... (Verb)"],
+    ["LABEN", "Jemanden erfrischen und stärken, z. B. mit einem kühlen Getränk (gehoben)."]
   ]}
 ];
 
@@ -366,11 +376,12 @@ const fmtDate = d => d.split("-").reverse().join(".");
   list.forEach(d => {
     const L = LEVELS.find(x => x.id === d.level);
     if (L && d.date < todayStr)
-      L.puzzles.push({ title: "Tagesrätsel " + fmtDate(d.date), date: d.date, words: d.words });
+      L.puzzles.push({ title: "Tagesrätsel " + fmtDate(d.date) + (d.title ? " · " + d.title : ""), date: d.date, win: d.win, words: d.words });
   });
   LEVELS.unshift({ id: "D", label: "Heute", sub: "Tagesrätsel", hint: "length",
     puzzles: list.map(d => ({
-      title: (d.date === todayStr ? "Heute – " : "") + fmtDate(d.date),
+      title: (d.date === todayStr ? "Heute – " : "") + fmtDate(d.date) + (d.title ? " · " + d.title : ""),
+      win: d.win,
       date: d.date, hint: d.hint || (LEVELS.find(x => x.id === d.level) || {}).hint, words: d.words
     })) });
 })();
@@ -520,7 +531,8 @@ function updateStatus() {
     return;
   }
   const st = done._streak;
-  s.textContent = "🎉 Geschafft! Die Wortleiter ist komplett." +
+  const wm = LEVELS[lvl].puzzles[pIdx].win;
+  s.textContent = (wm || "🎉 Geschafft! Die Wortleiter ist komplett.") +
     (LEVELS[lvl].id === "D" && st ? ` 🔥 Serie: ${st.count} Tag${st.count === 1 ? "" : "e"}` : "");
   if (!done[key()]) {
     done[key()] = true;
