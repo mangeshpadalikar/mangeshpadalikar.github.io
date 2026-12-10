@@ -133,12 +133,12 @@ const LEVELS = [
    Gibt es für heute keinen Eintrag, wird automatisch ein Rätsel aus
    LEVELS gewählt, damit der Tab nie leer ist. */
 const DAILY = [
-  { date: "2026-11-29", level: "A", words: [
-    ["LAUF", "Ein 100-Meter-...: Man rennt um die Wette."],
-    ["KAUF", "Der ... eines neuen Handys kostet viel Geld."],
-    ["KAUM", "Fast nicht: Ich habe ... Zeit."],
-    ["RAUM", "Ein Zimmer oder ein Platz in einem Gebäude: der Besprechungs..."],
-    ["RAUB", "Ein Verbrechen: Man nimmt jemandem mit Gewalt etwas weg, z. B. Bank..."]
+  { date: "2026-11-29", title: "🎂 Für Laura", win: "🎂 Alles Gute zum Geburtstag, Laura!", words: [
+    ["CHILI", "A hot pepper. Laura can't handle anything this spicy! 🌶️"],
+    ["CHILD", "On her birthday, Laura is still one of these at heart."],
+    ["CHILL", "The word Laura says all the time: \"Just ..., it's fine!\""],
+    ["SHILL", "Someone who pretends to be a happy customer to trick others (German: Lockvogel)."],
+    ["STILL", "Birthday-girl energy: she is ... going strong! (German: immer noch)"]
   ]},
   { date: "2026-11-30", level: "B", words: [
     ["LEEREN", "Einen vollen Mülleimer ausschütten: Man muss ihn ... (Verb)"],
@@ -214,12 +214,12 @@ const DAILY = [
     ["KORN", "Getreide: Aus Weizen und Roggen wird Mehl und Brot."],
     ["KERN", "Der harte Teil in der Mitte einer Kirsche; auch: der wichtigste Punkt einer Sache."]
   ]},
-  { date: "2026-12-10", title: "🎂 Für Laura", win: "🎂 Alles Gute zum Geburtstag, Laura!", words: [
-    ["CHILI", "A hot pepper. Laura can't handle anything this spicy! 🌶️"],
-    ["CHILD", "On her birthday, Laura is still one of these at heart."],
-    ["CHILL", "The word Laura says all the time: \"Just ..., it's fine!\""],
-    ["SHILL", "Someone who pretends to be a happy customer to trick others (German: Lockvogel)."],
-    ["STILL", "Birthday-girl energy: she is ... going strong! (German: immer noch)"]
+  { date: "2026-12-10", level: "A", words: [
+    ["LAUF", "Ein 100-Meter-...: Man rennt um die Wette."],
+    ["KAUF", "Der ... eines neuen Handys kostet viel Geld."],
+    ["KAUM", "Fast nicht: Ich habe ... Zeit."],
+    ["RAUM", "Ein Zimmer oder ein Platz in einem Gebäude: der Besprechungs..."],
+    ["RAUB", "Ein Verbrechen: Man nimmt jemandem mit Gewalt etwas weg, z. B. Bank..."]
   ]},
   { date: "2026-12-11", level: "A", words: [
     ["MAUS", "Ein kleines Tier, das Käse mag; auch ein Gerät am Computer."],
