@@ -220,54 +220,13 @@ const DAILY = [
     ["KORN", "Getreide: Aus Weizen und Roggen wird Mehl und Brot."],
     ["KERN", "Der harte Teil in der Mitte einer Kirsche; auch: der wichtigste Punkt einer Sache."]
   ]},
-  { date: "2026-12-10", title: "🎂 Für Laura", win: "🎂 Alles Gute zum Geburtstag, Laura!", banner: `<div class="bday">
-        <h2>🎉 Happy Birthday, Laura! 🎉</h2>
-        <svg viewBox="0 0 600 230" role="img" aria-label="Birthday cake, a crossed-out chili and a cool face saying: Just chill!" xmlns="http://www.w3.org/2000/svg">
-          <rect x="2" y="2" width="596" height="226" rx="18" fill="#fff3f8" stroke="#f06292" stroke-width="3" stroke-dasharray="10 6"/>
-          <g>
-            <circle cx="30" cy="30" r="5" fill="#29b6f6"/><circle cx="250" cy="24" r="4" fill="#ffca28"/>
-            <circle cx="420" cy="28" r="5" fill="#66bb6a"/><circle cx="575" cy="40" r="5" fill="#ef5350"/>
-            <circle cx="40" cy="200" r="4" fill="#ab47bc"/><circle cx="285" cy="208" r="5" fill="#29b6f6"/>
-            <circle cx="585" cy="195" r="4" fill="#ffca28"/>
-            <rect x="215" y="55" width="10" height="5" fill="#ef5350" transform="rotate(30 220 57)"/>
-            <rect x="400" y="190" width="10" height="5" fill="#ab47bc" transform="rotate(-25 405 192)"/>
-            <rect x="15" y="110" width="10" height="5" fill="#ffca28" transform="rotate(20 20 112)"/>
-          </g>
-          <!-- cake -->
-          <ellipse cx="130" cy="203" rx="95" ry="10" fill="#e0e0e0"/>
-          <rect x="60" y="145" width="140" height="55" rx="8" fill="#f8bbd0"/>
-          <rect x="85" y="108" width="90" height="42" rx="8" fill="#f48fb1"/>
-          <g fill="#fff">
-            <circle cx="72" cy="146" r="8"/><circle cx="92" cy="146" r="8"/><circle cx="112" cy="146" r="8"/><circle cx="132" cy="146" r="8"/>
-            <circle cx="152" cy="146" r="8"/><circle cx="172" cy="146" r="8"/><circle cx="190" cy="146" r="8"/>
-            <circle cx="98" cy="109" r="7"/><circle cx="118" cy="109" r="7"/><circle cx="138" cy="109" r="7"/><circle cx="158" cy="109" r="7"/>
-          </g>
-          <rect x="99" y="78" width="8" height="30" fill="#4fc3f7"/><rect x="126" y="78" width="8" height="30" fill="#ffd54f"/><rect x="153" y="78" width="8" height="30" fill="#aed581"/>
-          <g fill="#ff9800"><ellipse cx="103" cy="70" rx="6" ry="10"/><ellipse cx="130" cy="70" rx="6" ry="10"/><ellipse cx="157" cy="70" rx="6" ry="10"/></g>
-          <g fill="#ffeb3b"><ellipse cx="103" cy="73" rx="3" ry="5"/><ellipse cx="130" cy="73" rx="3" ry="5"/><ellipse cx="157" cy="73" rx="3" ry="5"/></g>
-          <text x="130" y="182" text-anchor="middle" font-family="system-ui, sans-serif" font-size="18" font-weight="800" fill="#880e4f">LAURA</text>
-          <!-- crossed-out chili -->
-          <path d="M318 88 C345 76 385 96 382 150 C381 172 350 178 352 152 C354 126 338 108 318 100 Z" fill="#e53935"/>
-          <path d="M318 88 C312 76 318 66 332 62 L338 70 C330 72 326 78 328 88 Z" fill="#43a047"/>
-          <circle cx="350" cy="120" r="64" fill="none" stroke="#d32f2f" stroke-width="10"/>
-          <line x1="305" y1="75" x2="395" y2="165" stroke="#d32f2f" stroke-width="10" stroke-linecap="round"/>
-          <!-- cool face + speech bubble -->
-          <rect x="430" y="30" width="145" height="62" rx="14" fill="#fff" stroke="#ffb74d" stroke-width="3"/>
-          <polygon points="505,92 520,92 512,112" fill="#fff" stroke="#ffb74d" stroke-width="3" stroke-linejoin="round"/>
-          <rect x="507" y="88" width="12" height="6" fill="#fff"/>
-          <text x="502" y="69" text-anchor="middle" font-family="system-ui, sans-serif" font-size="22" font-weight="800" fill="#e65100">Just chill!</text>
-          <circle cx="512" cy="158" r="42" fill="#ffe082" stroke="#f9a825" stroke-width="3"/>
-          <rect x="487" y="143" width="22" height="14" rx="4" fill="#263238"/><rect x="515" y="143" width="22" height="14" rx="4" fill="#263238"/>
-          <line x1="509" y1="148" x2="515" y2="148" stroke="#263238" stroke-width="3"/>
-          <path d="M492 172 Q512 192 532 172" fill="none" stroke="#6d4c41" stroke-width="4" stroke-linecap="round"/>
-        </svg>
-        <p>This puzzle contains: 0 chilis, 1 birthday girl and 100 % chill. 🥳</p>
-      </div>`, words: [
-    ["CHILI", "A hot pepper. Laura can't handle anything this spicy! 🌶️"],
-    ["CHILD", "On her birthday, Laura is still one of these at heart."],
-    ["CHILL", "The word Laura says all the time: \"Just ..., it's fine!\""],
-    ["SHILL", "Someone who pretends to be a happy customer to trick others (German: Lockvogel)."],
-    ["STILL", "Birthday-girl energy: she is ... going strong! (German: immer noch)"]
+  { date: "2026-12-10", level: "C", words: [
+    ["TAGEN", "Eine Sitzung abhalten: Der Ausschuss ... morgen. (Verb)"],
+    ["RAGEN", "Hoch aufsteigen: Der Turm ... über die Stadt hinaus. (Verb)"],
+    ["REGEN", "Tropfen fallen aus den Wolken: Nimm einen Schirm mit, es gibt ..."],
+    ["LEGEN", "Etwas flach hinlegen: Ich ... das Buch auf den Tisch. (Verb)"],
+    ["LEBEN", "Existieren, am Leben sein: Oma möchte noch lange ... (Verb)"],
+    ["LABEN", "Jemanden erfrischen und stärken, z. B. mit einem kühlen Getränk (gehoben)."]
   ]},
   { date: "2026-12-11", level: "A", words: [
     ["MAUS", "Ein kleines Tier, das Käse mag; auch ein Gerät am Computer."],
@@ -399,14 +358,6 @@ const DAILY = [
     ["WAHN", "Ein krankhafter Irrglaube, eine Einbildung, die nicht der Wirklichkeit entspricht."],
     ["KAHN", "Ein kleines Boot ohne Motor, das man rudert oder staakt."],
     ["KANN", "Sie ... sehr gut Klavier spielen. (können)"]
-  ]},
-  { date: "2026-12-29", level: "C", words: [
-    ["TAGEN", "Eine Sitzung abhalten: Der Ausschuss ... morgen. (Verb)"],
-    ["RAGEN", "Hoch aufsteigen: Der Turm ... über die Stadt hinaus. (Verb)"],
-    ["REGEN", "Tropfen fallen aus den Wolken: Nimm einen Schirm mit, es gibt ..."],
-    ["LEGEN", "Etwas flach hinlegen: Ich ... das Buch auf den Tisch. (Verb)"],
-    ["LEBEN", "Existieren, am Leben sein: Oma möchte noch lange ... (Verb)"],
-    ["LABEN", "Jemanden erfrischen und stärken, z. B. mit einem kühlen Getränk (gehoben)."]
   ]}
 ];
 
